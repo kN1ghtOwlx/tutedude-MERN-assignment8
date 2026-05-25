@@ -1,6 +1,7 @@
 import express, { json } from "express";
 import dotenv from "dotenv";
 import cors from "cors";
+import { connectDb } from "./src/config/db.js";
 
 dotenv.config();
 
@@ -15,6 +16,8 @@ app.get("/", (req, res) => {
     res.send("Api runnig successfully")
 })
 
-app.listen(PORT, () => {
-    console.log("Server running on port: ", PORT)
+connectDb().then(() =>{
+    app.listen(PORT, () => {
+        console.log("Server running on port: ", PORT)
+    })
 })
